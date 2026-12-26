@@ -1,0 +1,789 @@
+{
+  "name": "Nexus API",
+  "creator": "Nexus API",
+  "total": 48,
+  "endpoints": [
+    {
+      "name": "ELEVENLABS models",
+      "category": "AI",
+      "path": "/ai/elevenlabs/models",
+      "apiPath": "/api/ai/elevenlabs/models",
+      "method": "GET",
+      "desc": "Text-to-Speech menggunakan ElevenLabs AI dengan berbagai suara karakter.",
+      "params": []
+    },
+    {
+      "name": "Simsimi",
+      "category": "AI",
+      "path": "/ai/simsimi",
+      "apiPath": "/api/ai/simsimi",
+      "method": "GET",
+      "desc": "Chatbot SimSimi - AI untuk percakapan ringan.",
+      "params": [
+        {
+          "name": "teks",
+          "desc": "Halo apa kabar?",
+          "example": "halo, apa kabar?"
+        }
+      ]
+    },
+    {
+      "name": "Muslim AI",
+      "category": "AI",
+      "path": "/ai/muslimai",
+      "apiPath": "/api/ai/muslimai",
+      "method": "GET",
+      "desc": "Get Islamic knowledge answers from Muslim AI",
+      "params": [
+        {
+          "name": "query",
+          "desc": "Pertanyaan tentang Islam",
+          "example": "halo"
+        }
+      ]
+    },
+    {
+      "name": "PowerBrain AI",
+      "category": "AI",
+      "path": "/ai/powerbrainai",
+      "apiPath": "/api/ai/powerbrainai",
+      "method": "GET",
+      "desc": "Chat with PowerBrain AI",
+      "params": [
+        {
+          "name": "query",
+          "desc": "Pesan untuk PowerBrain AI",
+          "example": "halo"
+        }
+      ]
+    },
+    {
+      "name": "Nexus AI",
+      "category": "AI",
+      "path": "/ai/nexusai",
+      "apiPath": "/api/ai/nexusai",
+      "method": "GET",
+      "desc": "Chat AI gratis dari Nexus API, tanya apa aja langsung dijawab. Prosesnya agak lama, sabar ya.",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Pertanyaan atau pesan buat Nexus AI",
+          "example": "halo, siapa kamu?"
+        }
+      ]
+    },
+    {
+      "name": "Detail Berita Anime",
+      "category": "Anime",
+      "path": "/anime/berita",
+      "apiPath": "/api/anime/berita",
+      "method": "GET",
+      "desc": "Mengambil konten lengkap dari sebuah berita anime berdasarkan ID-nya.",
+      "params": []
+    },
+    {
+      "name": "Jadwal Rilis Anime",
+      "category": "Anime",
+      "path": "/anime/jadwalrilis",
+      "apiPath": "/api/anime/jadwalrilis",
+      "method": "GET",
+      "desc": "Menampilkan jadwal rilis anime mingguan dari LiveChart.me.",
+      "params": []
+    },
+    {
+      "name": "Bstationsearch",
+      "category": "Anime",
+      "path": "/anime/bstation-search",
+      "apiPath": "/api/anime/bstation-search",
+      "method": "GET",
+      "desc": "Pencarian Video Bilibili (Bstation).",
+      "params": [
+        {
+          "name": "query",
+          "desc": "anime",
+          "example": "halo"
+        }
+      ]
+    },
+    {
+      "name": "Roblox Profile Info",
+      "category": "Profile",
+      "path": "/stalk/roblox",
+      "apiPath": "/api/stalk/roblox",
+      "method": "GET",
+      "desc": "fetching roblox profile.",
+      "params": [
+        {
+          "name": "user",
+          "desc": "ilhamganteng.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Instagram Profile Info",
+      "category": "Profile",
+      "path": "/stalk/ig2",
+      "apiPath": "/api/stalk/ig2",
+      "method": "GET",
+      "desc": "Instagram profile info",
+      "params": [
+        {
+          "name": "username",
+          "desc": "@ilhammworst.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Tiktok Profile Info",
+      "category": "Profile",
+      "path": "/stalk/tiktok",
+      "apiPath": "/api/stalk/tiktok",
+      "method": "GET",
+      "desc": "fetching Tiktok profile.",
+      "params": [
+        {
+          "name": "username",
+          "desc": "@ilhammworst.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Telegram Profile",
+      "category": "Profile",
+      "path": "/stalk/telegram",
+      "apiPath": "/api/stalk/telegram",
+      "method": "GET",
+      "desc": "Ambil profil publik Telegram dari username: nama, bio, avatar, label, dan status. Tanpa login.",
+      "params": [
+        {
+          "name": "username",
+          "desc": "Username Telegram, boleh pakai @ atau link t.me",
+          "example": "telegram"
+        }
+      ]
+    },
+    {
+      "name": "Tiktok Downloader",
+      "category": "Download",
+      "path": "/download/tiktok",
+      "apiPath": "/api/download/tiktok",
+      "method": "GET",
+      "desc": "Mengunduh video dari TikTok tanpa watermark.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "URL video TikTok.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Tiktok 2 Downloader",
+      "category": "Download",
+      "path": "/download/tiktok2",
+      "apiPath": "/api/download/tiktok2",
+      "method": "GET",
+      "desc": "Mengunduh video dari TikTok tanpa watermark.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "URL video TikTok.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Tiktok 3 Downloader",
+      "category": "Download",
+      "path": "/download/tiktok3",
+      "apiPath": "/api/download/tiktok3",
+      "method": "GET",
+      "desc": "Mengunduh video dari TikTok tanpa watermark.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "URL video TikTok.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Snackvideo Downloader",
+      "category": "Download",
+      "path": "/download/snackvideo",
+      "apiPath": "/api/download/snackvideo",
+      "method": "GET",
+      "desc": "Mengunduh video dari Snackvideo.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "URL video Snackvideo.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Videy Downloader",
+      "category": "Download",
+      "path": "/download/videy",
+      "apiPath": "/api/download/videy",
+      "method": "GET",
+      "desc": "Mengunduh video dari situs Videy.co.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "URL video Videy.",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Artinama",
+      "category": "Primbon",
+      "path": "/primbon/artinama",
+      "apiPath": "/api/primbon/artinama",
+      "method": "GET",
+      "desc": "Primbon Artinama.",
+      "params": [
+        {
+          "name": "nama",
+          "desc": "reze",
+          "example": "budi"
+        }
+      ]
+    },
+    {
+      "name": "berita",
+      "category": "Random",
+      "path": "/berita/metrotv",
+      "apiPath": "/api/berita/metrotv",
+      "method": "GET",
+      "desc": "Menampilkan berita",
+      "params": []
+    },
+    {
+      "name": "Al Qur'an",
+      "category": "Random",
+      "path": "/random/alquran",
+      "apiPath": "/api/random/alquran",
+      "method": "GET",
+      "desc": "Surah.",
+      "params": [
+        {
+          "name": "surah",
+          "desc": "Nomor surah (contoh: 1)",
+          "example": "1"
+        },
+        {
+          "name": "ayat",
+          "desc": "2",
+          "example": "1"
+        }
+      ]
+    },
+    {
+      "name": "kisah nabi",
+      "category": "Random",
+      "path": "/random/kisahnabi",
+      "apiPath": "/api/random/kisahnabi",
+      "method": "GET",
+      "desc": "cerita kisah nabi.",
+      "params": [
+        {
+          "name": "nabi",
+          "desc": "adam",
+          "example": "adam"
+        }
+      ]
+    },
+    {
+      "name": "Memesound",
+      "category": "Random",
+      "path": "/random/memesound",
+      "apiPath": "/api/random/memesound",
+      "method": "GET",
+      "desc": "Pencarian Meme Sound dari MyInstants.",
+      "params": [
+        {
+          "name": "query",
+          "desc": "FAHHHHHHHHHH",
+          "example": "halo"
+        }
+      ]
+    },
+    {
+      "name": "Tts",
+      "category": "Random",
+      "path": "/random/tts",
+      "apiPath": "/api/random/tts",
+      "method": "GET",
+      "desc": "Text-to-Speech dengan berbagai bahasa dan suara.",
+      "params": [
+        {
+          "name": "text",
+          "desc": "Halo selamat pagi",
+          "example": "halo selamat pagi"
+        },
+        {
+          "name": "lang",
+          "desc": "id",
+          "example": "id"
+        },
+        {
+          "name": "speaker",
+          "desc": "female",
+          "example": "female"
+        }
+      ]
+    },
+    {
+      "name": "Blue Archive Image",
+      "category": "Random",
+      "path": "/random/ba",
+      "apiPath": "/api/random/ba",
+      "method": "GET",
+      "desc": "Menampilkan gambar acak dari karakter game Blue Archive.",
+      "params": []
+    },
+    {
+      "name": "Random Image DeviantArt",
+      "category": "Random",
+      "path": "/random/devianart",
+      "apiPath": "/api/random/devianart",
+      "method": "GET",
+      "desc": "Menampilkan gambar acak.",
+      "params": [
+        {
+          "name": "query",
+          "desc": "example: reze",
+          "example": "halo"
+        }
+      ]
+    },
+    {
+      "name": "iPhone Chat Generator",
+      "category": "Photo",
+      "path": "/imagecreator/iqc",
+      "apiPath": "/api/imagecreator/iqc",
+      "method": "GET",
+      "desc": "Generate WhatsApp chat screenshot with iPhone look",
+      "params": [
+        {
+          "name": "prompt",
+          "desc": "gelooj",
+          "example": "halo!"
+        }
+      ]
+    },
+    {
+      "name": "Host Info",
+      "category": "Tools",
+      "path": "/tools/hostinfo",
+      "apiPath": "/api/tools/hostinfo",
+      "method": "GET",
+      "desc": "Mendapatkan informasi detail mengenai sebuah host (IP atau domain).",
+      "params": [
+        {
+          "name": "host",
+          "desc": "Alamat IP atau nama domain (contoh: google.com).",
+          "example": "example.com"
+        }
+      ]
+    },
+    {
+      "name": "Shorten",
+      "category": "Tools",
+      "path": "/tools/shorten",
+      "apiPath": "/api/tools/shorten",
+      "method": "GET",
+      "desc": "Memendekkan URL menggunakan TinyURL.",
+      "params": [
+        {
+          "name": "url",
+          "desc": "https://example.com/long-url",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Youtube",
+      "category": "Search",
+      "path": "/search/youtube",
+      "apiPath": "/api/search/youtube",
+      "method": "GET",
+      "desc": "Melakukan pencarian video di platform YouTube.",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Kata kunci untuk pencarian video.",
+          "example": "lofi"
+        }
+      ]
+    },
+    {
+      "name": "jadwal tv ( ID )",
+      "category": "Search",
+      "path": "/search/jadwaltv",
+      "apiPath": "/api/search/jadwaltv",
+      "method": "GET",
+      "desc": "jadwal tv.",
+      "params": [
+        {
+          "name": "channel",
+          "desc": "mnctv, SCTV.",
+          "example": "mnctv"
+        }
+      ]
+    },
+    {
+      "name": "Play Store Search",
+      "category": "Search",
+      "path": "/search/playstore",
+      "apiPath": "/api/search/playstore",
+      "method": "GET",
+      "desc": "Mencari aplikasi di Google Play Store.",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Nama aplikasi yang ingin dicari.",
+          "example": "lofi"
+        }
+      ]
+    },
+    {
+      "name": "NPM Package Search",
+      "category": "Search",
+      "path": "/search/npm",
+      "apiPath": "/api/search/npm",
+      "method": "GET",
+      "desc": "Mencari package di Node Package Manager (NPM).",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Nama package NPM yang ingin dicari.",
+          "example": "lofi"
+        }
+      ]
+    },
+    {
+      "name": "F-Droid Search",
+      "category": "Search",
+      "path": "/search/fdroid",
+      "apiPath": "/api/search/fdroid",
+      "method": "GET",
+      "desc": "Mencari aplikasi open-source di F-Droid.",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Nama aplikasi yang ingin dicari di F-Droid.",
+          "example": "lofi"
+        }
+      ]
+    },
+    {
+      "name": "Lirik Motion",
+      "category": "Tools",
+      "path": "/tools/lirik",
+      "apiPath": "/api/tools/lirik",
+      "method": "GET",
+      "desc": "Bikin video lirik bergerak format mp4 (720x1280, siap buat story/reels) dari judul lagu. Render-nya butuh waktu, sabar ya.",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Judul lagu + artis biar akurat",
+          "example": "about you the 1975"
+        },
+        {
+          "name": "template",
+          "desc": "Gaya video 1-6 (1 tokyo, 2 neon, 3 ember, 4 ide, 5 3d, 6 type)",
+          "example": "1"
+        },
+        {
+          "name": "start",
+          "desc": "Mulai klip, format m:ss (opsional)",
+          "example": ""
+        },
+        {
+          "name": "end",
+          "desc": "Akhir klip, format m:ss, maksimal 60 detik (opsional)",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Template Viral",
+      "category": "Search",
+      "path": "/search/templateviral",
+      "apiPath": "/api/search/templateviral",
+      "method": "GET",
+      "desc": "Cari template video viral (CapCut/Alight Motion), kosongkan q buat lihat yang lagi ramai",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Kata kunci (opsional)",
+          "example": "jedag jedug"
+        },
+        {
+          "name": "limit",
+          "desc": "Jumlah hasil",
+          "example": "10"
+        },
+        {
+          "name": "app",
+          "desc": "capcut / alight-motion (opsional)",
+          "example": ""
+        },
+        {
+          "name": "ratio",
+          "desc": "Rasio video, mis. 9:16 (opsional)",
+          "example": ""
+        },
+        {
+          "name": "slots",
+          "desc": "Jumlah slot foto (opsional)",
+          "example": ""
+        },
+        {
+          "name": "sort",
+          "desc": "Urutan hasil (opsional)",
+          "example": ""
+        },
+        {
+          "name": "ai",
+          "desc": "Filter template AI: true/false (opsional)",
+          "example": ""
+        },
+        {
+          "name": "tier",
+          "desc": "free / pro (opsional)",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Template Viral Export",
+      "category": "Tools",
+      "path": "/tools/templateviral/export",
+      "apiPath": "/api/tools/templateviral/export",
+      "method": "GET",
+      "desc": "Render template viral pakai foto kamu, hasilnya video mp4. Butuh waktu render ya",
+      "params": [
+        {
+          "name": "id",
+          "desc": "ID template dari hasil search",
+          "example": ""
+        },
+        {
+          "name": "photo",
+          "desc": "URL foto, pisah koma kalau banyak",
+          "example": "https://example.com/foto.jpg"
+        },
+        {
+          "name": "res",
+          "desc": "Resolusi 480/720/1080 (opsional)",
+          "example": "720"
+        }
+      ]
+    },
+    {
+      "name": "Template Viral Detail",
+      "category": "Search",
+      "path": "/search/templateviral-detail",
+      "apiPath": "/api/search/templateviral-detail",
+      "method": "GET",
+      "desc": "Detail template viral: engine, scene, slot foto, teks, dan template terkait",
+      "params": [
+        {
+          "name": "id",
+          "desc": "ID template dari hasil search",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Template Viral Related",
+      "category": "Search",
+      "path": "/search/templateviral-related",
+      "apiPath": "/api/search/templateviral-related",
+      "method": "GET",
+      "desc": "Template viral terkait dari satu template",
+      "params": [
+        {
+          "name": "id",
+          "desc": "ID template dari hasil search",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "Template Viral Resolve",
+      "category": "Tools",
+      "path": "/tools/templateviral/resolve",
+      "apiPath": "/api/tools/templateviral/resolve",
+      "method": "GET",
+      "desc": "Resolve link video TikTok/YouTube jadi data postingan",
+      "params": [
+        {
+          "name": "url",
+          "desc": "Link video TikTok/YouTube",
+          "example": "https://www.tiktok.com/@user/video/123"
+        }
+      ]
+    },
+    {
+      "name": "IG Note",
+      "category": "Photo",
+      "path": "/imagecreator/ignote",
+      "apiPath": "/api/imagecreator/ignote",
+      "method": "GET",
+      "desc": "Bikin gambar catatan Instagram ala screenshot DM lengkap sama lagu",
+      "params": [
+        {
+          "name": "username",
+          "desc": "Username IG",
+          "example": "nexus.api"
+        },
+        {
+          "name": "message",
+          "desc": "Isi catatan",
+          "example": "capek pura-pura kuat terus"
+        },
+        {
+          "name": "song",
+          "desc": "Judul lagu (opsional)",
+          "example": "Nightmare"
+        },
+        {
+          "name": "artist",
+          "desc": "Artis (opsional)",
+          "example": "Avenged Sevenfold"
+        },
+        {
+          "name": "avatar",
+          "desc": "URL foto profil (opsional)",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "YouTube Profile Card",
+      "category": "Photo",
+      "path": "/imagecreator/ytprofile",
+      "apiPath": "/api/imagecreator/ytprofile",
+      "method": "GET",
+      "desc": "Bikin kartu profil channel YouTube dari handle channel-nya",
+      "params": [
+        {
+          "name": "channel",
+          "desc": "Handle atau URL channel",
+          "example": "@YouTube"
+        },
+        {
+          "name": "mode",
+          "desc": "desktop / mobile (opsional)",
+          "example": "desktop"
+        },
+        {
+          "name": "theme",
+          "desc": "dark / light (opsional)",
+          "example": "dark"
+        }
+      ]
+    },
+    {
+      "name": "Fizzo Novel Search",
+      "category": "Search",
+      "path": "/search/fizzo",
+      "apiPath": "/api/search/fizzo",
+      "method": "GET",
+      "desc": "Cari novel di Fizzo, hasil metadata buku",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Judul novel",
+          "example": "cinta"
+        },
+        {
+          "name": "limit",
+          "desc": "Jumlah hasil (opsional)",
+          "example": "10"
+        }
+      ]
+    },
+    {
+      "name": "Fizzo Trending",
+      "category": "Random",
+      "path": "/random/fizzo-trending",
+      "apiPath": "/api/random/fizzo-trending",
+      "method": "GET",
+      "desc": "Kata kunci novel yang lagi trending di Fizzo",
+      "params": []
+    },
+    {
+      "name": "Fizzo Detail",
+      "category": "Search",
+      "path": "/search/fizzo-detail",
+      "apiPath": "/api/search/fizzo-detail",
+      "method": "GET",
+      "desc": "Detail metadata novel Fizzo dari book_id",
+      "params": [
+        {
+          "name": "id",
+          "desc": "book_id dari hasil search",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "iDrama Search",
+      "category": "Search",
+      "path": "/search/idrama",
+      "apiPath": "/api/search/idrama",
+      "method": "GET",
+      "desc": "Cari drama pendek di iDrama",
+      "params": [
+        {
+          "name": "q",
+          "desc": "Judul drama",
+          "example": "ceo"
+        }
+      ]
+    },
+    {
+      "name": "iDrama Trending",
+      "category": "Random",
+      "path": "/random/idrama-trending",
+      "apiPath": "/api/random/idrama-trending",
+      "method": "GET",
+      "desc": "Pencarian drama yang lagi trending",
+      "params": []
+    },
+    {
+      "name": "iDrama Info",
+      "category": "Search",
+      "path": "/search/idrama-info",
+      "apiPath": "/api/search/idrama-info",
+      "method": "GET",
+      "desc": "Info drama + daftar episode dari id drama",
+      "params": [
+        {
+          "name": "id",
+          "desc": "ID drama dari hasil search",
+          "example": ""
+        }
+      ]
+    },
+    {
+      "name": "API Status",
+      "category": "API",
+      "path": "/api/status",
+      "apiPath": "/api/status",
+      "method": "GET",
+      "desc": "Memeriksa status layanan API",
+      "params": []
+    }
+  ]
+}

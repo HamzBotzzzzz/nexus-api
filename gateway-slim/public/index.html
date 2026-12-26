@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus API</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cellipse cx='30' cy='30' rx='27' ry='11' fill='none' stroke='%23DD083D' stroke-width='4' transform='rotate(-18 30 30)'/%3E%3Ctext x='30' y='42' text-anchor='middle' font-size='32' font-weight='900' fill='%231A2D54'%3EN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Plus+Jakarta+Sans:wght@400;600;800&family=Caveat:wght@700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A2D54;--butter:#FFEEB5;--cherry:#DD083D;--paper:#fffdf2}
+*{box-sizing:border-box}body{margin:0;background:var(--butter);color:var(--navy);font-family:"Plus Jakarta Sans",system-ui,sans-serif;background-image:radial-gradient(rgba(26,45,84,.10) 1.2px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 60px}
+#splash{position:fixed;inset:0;background:var(--navy);color:var(--butter);display:grid;place-items:center;z-index:50;transition:opacity .45s;text-align:center}
+#splash.gone{opacity:0;pointer-events:none}
+.logo{font-family:Shrikhand,serif;font-size:clamp(38px,8vw,64px);line-height:1}
+.logo span{color:var(--cherry)}
+.hand{font-family:Caveat,cursive;font-size:24px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .logo{font-size:30px}
+.pill{border:2.5px solid var(--navy);border-radius:999px;padding:5px 13px;font-weight:800;font-size:12.5px;background:var(--paper);box-shadow:3px 3px 0 var(--navy)}
+.pill b{color:var(--cherry)}
+.hero{background:var(--paper);border:3px solid var(--navy);border-radius:18px;box-shadow:7px 7px 0 var(--navy);padding:24px;margin:18px 0;transform:rotate(-.4deg)}
+.hero h1{font-family:Shrikhand,serif;font-size:clamp(34px,7vw,56px);margin:4px 0;line-height:1.05}
+.hero h1 span{color:var(--cherry)}
+.btn{display:inline-block;background:var(--cherry);color:#fff;border:3px solid var(--navy);border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--navy);cursor:pointer;font:inherit}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:5px 5px 0 var(--navy);padding:16px}
+.card h3{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.big{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700}
+.logs{background:var(--navy);color:#dbe4ff;border:3px solid var(--navy);border-radius:16px;box-shadow:5px 5px 0 var(--cherry);padding:16px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.95;overflow-x:hidden;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.logs b{color:#8be28b}.logs .err{color:#ff8fab}
+.carousel{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.cat{flex:none;border:2.5px solid var(--navy);background:var(--paper);border-radius:999px;padding:8px 17px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--navy);font:inherit;color:var(--navy)}
+.cat.on{background:var(--navy);color:var(--butter)}
+.search{width:100%;border:3px solid var(--navy);border-radius:999px;padding:13px 19px;font:inherit;font-weight:600;background:var(--paper);box-shadow:4px 4px 0 var(--navy);outline:none}
+.group{margin-top:34px}
+.group:first-child{margin-top:20px}
+.sticker{display:inline-block;font-weight:900;letter-spacing:.08em;font-size:15px;padding:7px 18px;border:3px solid var(--navy);border-radius:9px;box-shadow:3px 3px 0 var(--navy);text-transform:uppercase}
+.sticker small{font-weight:700;opacity:.75;letter-spacing:0;text-transform:none}
+.st-cherry{background:var(--cherry);color:#fff}
+.st-navy{background:var(--navy);color:var(--butter)}
+.st-paper{background:var(--paper);color:var(--navy)}
+.tilt-l{transform:rotate(-2deg)}
+.tilt-r{transform:rotate(1.6deg)}
+#dlgMedia video,#dlgMedia img{width:100%;max-height:420px;border:3px solid var(--navy);border-radius:12px;background:#000;margin-top:14px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.ticket{background:var(--navy);color:var(--butter);border-radius:15px;display:flex;overflow:hidden;box-shadow:5px 5px 0 rgba(26,45,84,.45);border:3px solid var(--navy)}
+.ticket .main{padding:14px;flex:1;min-width:0}
+.ticket .admit{font-size:10px;letter-spacing:.22em;opacity:.75;font-weight:800}
+.ticket .t{font-size:17.5px;font-weight:800;margin:3px 0}
+.ticket .path{font-family:"JetBrains Mono",monospace;font-size:12px;color:#bcd0ff;word-break:break-all}
+.ticket .desc{font-size:12.5px;color:#dbe4ff;margin-top:6px}
+.ticket .stub{width:92px;flex:none;border-left:3px dashed var(--butter);background:var(--cherry);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px}
+.serial{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
+.stub button{background:var(--butter);color:var(--navy);border:none;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font:inherit}
+.get{background:var(--cherry);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;border-radius:5px;padding:3px 7px}
+dialog{border:3px solid var(--navy);border-radius:18px;background:var(--paper);color:var(--navy);max-width:620px;width:calc(100% - 28px);box-shadow:8px 8px 0 var(--navy);padding:20px}
+dialog::backdrop{background:rgba(26,45,84,.55)}
+dialog label{display:block;font-weight:800;font-size:13px;margin:12px 0 5px}
+dialog input{width:100%;border:2.5px solid var(--navy);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+pre{background:var(--navy);color:#dbe4ff;border-radius:12px;padding:14px;overflow:auto;max-height:320px;font-family:"JetBrains Mono",monospace;font-size:12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.ghost{background:var(--paper);color:var(--navy)}
+footer{text-align:center;margin-top:34px;font-size:13px;font-weight:600}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="splash"><div>
+<svg width="110" height="110" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="27" ry="11" fill="none" stroke="#DD083D" stroke-width="3.5" transform="rotate(-18 30 30)"/><text x="30" y="42" text-anchor="middle" font-size="32" font-weight="900" fill="#FFEEB5">N</text><circle cx="52" cy="18" r="4.5" fill="#DD083D"/></svg>
+<div class="logo">Nexus <span>API</span></div><div class="hand">unlimited · tanpa API key</div>
+</div></div>
+
+<div class="wrap">
+<header>
+<svg width="46" height="46" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="27" ry="11" fill="none" stroke="#DD083D" stroke-width="3.5" transform="rotate(-18 30 30)"/><text x="30" y="42" text-anchor="middle" font-size="32" font-weight="900" fill="#1A2D54">N</text><circle cx="52" cy="18" r="4.5" fill="#DD083D"/></svg>
+<div class="logo">Nexus <span>API</span></div>
+<span class="pill" id="statusPill">● ngecek status…</span>
+<span class="pill">UNLIMITED · <b>TANPA API KEY</b></span>
+</header>
+
+<!-- ABOUT -->
+<main id="aboutView" class="hidden">
+<section class="hero">
+<div class="hand">halo, selamat datang di</div>
+<h1>Nexus <span>API</span></h1>
+<p>API gratis tanpa batas dan tanpa API key. Downloader, AI, search, tools, random, dan lainnya — langsung pakai, nggak perlu daftar. Request yang masuk lagi rame? Tenang, bebannya di-rolling ke worker biar tetap ngebut.</p>
+<a class="btn" id="toMenu" href="/menu">Buka Menu API →</a>
+</section>
+<div class="grid">
+<div class="card"><h3>Runtime API</h3><div class="big" id="runtime">—</div><div>server jalan terus, tanpa henti</div></div>
+<div class="card"><h3>Endpoint Aktif</h3><div class="big" id="epCount">—</div><div>semuanya terverifikasi nyala</div></div>
+<div class="card"><h3>Author</h3><div class="big">ilham</div><div>yang bikin dan ngerawat Nexus API</div></div>
+</div>
+<h3 style="letter-spacing:.12em">LOG REQUEST TERBARU</h3>
+<div class="logs" id="logs">nunggu request masuk…</div>
+</main>
+
+<!-- MENU -->
+<main id="menuView" class="hidden">
+<section class="hero" style="transform:rotate(.3deg)">
+<h1>Menu <span>API</span></h1>
+<p>Pilih kategori, cari endpoint, klik <b>Coba</b> di sobekan tiketnya. Semua unlimited, tanpa API key.</p>
+<input class="search" id="search" type="search" placeholder="Cari endpoint… misal: tiktok">
+</section>
+<nav class="carousel" id="cats"></nav>
+<div id="tickets"></div>
+<p id="empty" class="hidden hand" style="text-align:center;font-size:26px">yah, nggak ketemu. coba kata lain ya</p>
+</main>
+
+<footer>Nexus API · dibuat oleh ilham · unlimited tanpa API key</footer>
+</div>
+
+<dialog id="tryDlg">
+<h2 id="dlgTitle" style="margin:0"></h2>
+<div class="path" id="dlgPath" style="font-family:'JetBrains Mono',monospace;font-size:12.5px"></div>
+<form id="dlgForm" method="dialog"></form>
+<div class="row">
+<button class="btn" id="sendBtn" type="button">Kirim Request</button>
+<button class="btn ghost" id="copyUrl" type="button">Copy Endpoint</button>
+<button class="btn ghost" id="copyJson" type="button">Copy JSON</button>
+<a class="btn ghost hidden" id="dlBtn" download>Download File</a>
+<button class="btn ghost" id="closeDlg" type="button">Tutup</button>
+</div>
+<div id="dlgMedia"></div>
+<pre id="dlgOut" class="hidden"></pre>
+</dialog>
+
+<script>
+const isMenu = location.hostname.startsWith('api.') || location.pathname.startsWith('/menu');
+document.getElementById(isMenu ? 'menuView' : 'aboutView').classList.remove('hidden');
+if (!location.hostname.startsWith('api.')) document.getElementById('toMenu').href = 'https://api.' + location.hostname;
+setTimeout(() => document.getElementById('splash').classList.add('gone'), 1200);
+
+let health = null;
+async function loadHealth() {
+  try {
+    health = await (await fetch('/health')).json();
+    document.getElementById('statusPill').innerHTML = '● <b>ONLINE</b> · ' + health.role;
+    document.getElementById('epCount').textContent = health.endpoints;
+  } catch { document.getElementById('statusPill').textContent = '● status nggak kebaca'; }
+}
+function tickRuntime() {
+  if (!health) return;
+  const s = health.uptime + Math.floor((Date.now() - health._at) / 1000);
+  const d = Math.floor(s / 86400), h = String(Math.floor(s % 86400 / 3600)).padStart(2, '0'),
+        m = String(Math.floor(s % 3600 / 60)).padStart(2, '0'), x = String(s % 60).padStart(2, '0');
+  document.getElementById('runtime').textContent = (d ? d + 'd ' : '') + h + ':' + m + ':' + x;
+}
+async function loadLogs() {
+  try {
+    const d = await (await fetch('/api/logs')).json();
+    const el = document.getElementById('logs');
+    if (!d.logs.length) { el.textContent = 'nunggu request masuk…'; return; }
+    el.innerHTML = d.logs.slice(0, 10).map(l =>
+      '▸ <b>' + l.method + '</b> ' + l.path + ' <span class="' + (l.status >= 400 ? 'err' : '') + '">' + l.status + '</span> · ' + l.ms + 'ms'
+    ).join('<br>');
+  } catch {}
+}
+loadHealth().then(() => { if (health) health._at = Date.now(); tickRuntime(); });
+setInterval(tickRuntime, 1000);
+if (!isMenu) { loadLogs(); setInterval(loadLogs, 3000); }
+
+// ---- menu ----
+let endpoints = [], activeCat = 'Semua', current = null, lastUrl = '', lastJson = '';
+async function loadMenu() {
+  const d = await (await fetch('/api/endpoints')).json();
+  endpoints = d.endpoints;
+  const cats = ['Semua', ...new Set(endpoints.map(e => e.category))];
+  document.getElementById('cats').innerHTML = cats.map(c =>
+    '<button class="cat' + (c === activeCat ? ' on' : '') + '" data-cat="' + c + '">' + c.toUpperCase() + '</button>').join('');
+  document.querySelectorAll('.cat').forEach(b => b.onclick = () => { activeCat = b.dataset.cat; loadMenu(); });
+  render();
+}
+function render() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const list = endpoints.filter(e =>
+    (activeCat === 'Semua' || e.category === activeCat) &&
+    (e.name + ' ' + e.path + ' ' + e.desc).toLowerCase().includes(q));
+  document.getElementById('empty').classList.toggle('hidden', list.length > 0);
+  const catOrder = [...new Set(endpoints.map(e => e.category))];
+  const styles = ['st-cherry', 'st-navy', 'st-paper'];
+  document.getElementById('tickets').innerHTML = catOrder
+    .map(cat => [cat, list.filter(e => e.category === cat)])
+    .filter(([, items]) => items.length)
+    .map(([cat, items]) => {
+      const gi = catOrder.indexOf(cat);
+      const sticker = '<span class="sticker ' + styles[gi % 3] + ' ' + (gi % 2 ? 'tilt-r' : 'tilt-l') + '">' +
+        cat + ' <small>· ' + items.length + ' endpoint</small></span>';
+      const cards = items.map(e =>
+        '<article class="ticket"><div class="main">' +
+        '<div class="admit">ADMIT ONE · ' + e.category.toUpperCase() + '</div>' +
+        '<div class="t"><span class="get">GET</span> ' + e.name + '</div>' +
+        '<div class="path">' + e.apiPath + '</div>' +
+        '<div class="desc">' + e.desc + '</div></div>' +
+        '<div class="stub"><span class="serial">NX-' + String(endpoints.indexOf(e) + 1).padStart(4, '0') + '</span>' +
+        '<button data-i="' + endpoints.indexOf(e) + '">Coba</button></div></article>').join('');
+      return '<section class="group">' + sticker + '<div class="tickets">' + cards + '</div></section>';
+    }).join('');
+  document.querySelectorAll('.stub button').forEach(b => b.onclick = () => openTry(endpoints[+b.dataset.i]));
+}
+document.getElementById('search').addEventListener('input', render);
+function openTry(e) {
+  current = e;
+  document.getElementById('dlgTitle').textContent = e.name;
+  document.getElementById('dlgPath').textContent = 'GET ' + e.apiPath;
+  document.getElementById('dlgForm').innerHTML = e.params.map(p =>
+    '<label>' + p.name + ' <span style="font-weight:400">— ' + p.desc + '</span></label>' +
+    '<input name="' + p.name + '" value="' + (p.example || '') + '" placeholder="' + p.name + '">').join('') ||
+    '<p>Endpoint ini nggak butuh parameter.</p>';
+  const out = document.getElementById('dlgOut'); out.classList.add('hidden'); out.textContent = '';
+  document.getElementById('dlgMedia').innerHTML = '';
+  document.getElementById('dlBtn').classList.add('hidden');
+  document.getElementById('tryDlg').showModal();
+}
+document.getElementById('sendBtn').onclick = async () => {
+  const fd = new FormData(document.getElementById('dlgForm'));
+  const qs = new URLSearchParams([...fd.entries()].filter(([, v]) => v !== ''));
+  lastUrl = location.origin + current.apiPath + (qs.toString() ? '?' + qs : '');
+  const out = document.getElementById('dlgOut');
+  const media = document.getElementById('dlgMedia');
+  const dl = document.getElementById('dlBtn');
+  media.innerHTML = ''; dl.classList.add('hidden');
+  out.classList.remove('hidden');
+  out.textContent = current.apiPath.includes('lirik')
+    ? 'lagi render video… ini bisa makan waktu 1-3 menit, jangan ditutup ya'
+    : 'ngirim request…';
+  try {
+    const r = await fetch(lastUrl);
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    if (ct.startsWith('video/') || ct.startsWith('image/') || ct.startsWith('audio/')) {
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      media.innerHTML = ct.startsWith('video/')
+        ? '<video controls autoplay muted loop playsinline src="' + url + '"></video>'
+        : ct.startsWith('audio/')
+        ? '<audio controls autoplay style="width:100%;margin-top:14px" src="' + url + '"></audio>'
+        : '<img alt="hasil" src="' + url + '">';
+      const cd = r.headers.get('content-disposition') || '';
+      const fn = (cd.match(/filename="?([^";]+)"?/) || [])[1] || 'nexus-hasil';
+      dl.href = url; dl.download = fn; dl.textContent = 'Download ' + fn;
+      dl.classList.remove('hidden');
+      lastJson = '';
+      out.textContent = 'HTTP ' + r.status + ' · beres! hasilnya di atas, tinggal download.';
+      return;
+    }
+    const text = await r.text();
+    try { lastJson = JSON.stringify(JSON.parse(text), null, 2); } catch { lastJson = text; }
+    out.textContent = 'HTTP ' + r.status + '\n' + lastJson;
+  } catch (err) { out.textContent = 'Gagal: ' + err.message; }
+};
+document.getElementById('copyUrl').onclick = () => navigator.clipboard.writeText(lastUrl || location.origin + current.apiPath);
+document.getElementById('copyJson').onclick = () => navigator.clipboard.writeText(lastJson);
+document.getElementById('closeDlg').onclick = () => document.getElementById('tryDlg').close();
+if (isMenu) loadMenu();
+</script>
+</body>
+</html>

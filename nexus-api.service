@@ -1,0 +1,15 @@
+[Unit]
+Description=Nexus API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nexus-api
+EnvironmentFile=/opt/nexus-api/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+User=boxd
+
+[Install]
+WantedBy=multi-user.target
